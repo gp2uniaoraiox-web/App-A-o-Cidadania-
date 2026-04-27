@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ONG Ação Cidadania - Oficial</title>
+    <style>
+        :root {
+            --azul-vivo: #007bff;
+            --fundo-escuro: #0a0a0a;
+            --fundo-card: #161b22;
+            --texto-branco: #ffffff;
+            --texto-cinza: #b1b1b1;
+            --detalhe: #00d4ff;
+        }
+
+        * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif; }
+
+        body {
+            background-color: var(--fundo-escuro);
+            color: var(--texto-branco);
+            margin: 0;
+            padding-bottom: 50px;
+        }
+
+        /* --- LOGOTIPO --- */
+        .header {
+            text-align: center;
+            padding: 30px 20px;
+            background: linear-gradient(180deg, #111, var(--fundo-escuro));
+            border-bottom: 2px solid var(--azul-vivo);
+        }
+
+        .logo-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .logo-circle {
+            width: 100px;
+            height: 100px;
+            background: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 4px solid var(--detalhe);
+            margin-bottom: 10px;
+        }
+
+        .logo-circle span { font-size: 50px; }
+
+        /* --- NAVEGAÇÃO --- */
+        .nav-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            padding: 15px;
+            background: var(--fundo-card);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-bar button {
+            background: transparent;
+            color: var(--texto-branco);
+            border: 1px solid var(--azul-vivo);
+            padding: 10px 15px;
+            cursor: pointer;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .nav-bar button:hover { background: var(--azul-vivo); }
+
+        /* --- CONTEÚDO --- */
+        .container { max-width: 1000px; margin: auto; padding: 20px; }
+        .tela { display: none; animation: fadeIn 0.4s; }
+        .tela.ativa { display: block; }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        .card {
+            background: var(--fundo-card);
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            border: 1px solid #333;
+        }
+
+        /* --- INFORMATIVO LATERAL --- */
+        .sidebar-info {
+            background: var(--fundo-card);
+            border-left: 4px solid var(--azul-vivo);
+            padding: 15px;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        /* --- FORMULÁRIOS --- */
+        .form-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; color: var(--azul-vivo); font-weight: bold; }
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            background: #000;
+            border: 1px solid #444;
+            color: #fff;
+            border-radius: 6px;
+        }
+
+        .btn-enviar {
+            background: var(--azul-vivo);
+            color: white;
+            border: none;
+            padding: 15px;
+            width: 100%;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        /* --- GALERIA --- */
+        .galeria-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 15px;
+        }
+        .media-item {
+            position: relative;
+            background: #000;
+            border-radius: 8px;
+            height: 150px;
+            overflow: hidden;
+        }
+        .media-item img, .media-item video { width: 100%; height: 100%; object-fit: cover; }
+        .delete-btn {
+            position: absolute;
+            top: 5px; right: 5px;
+            background: red; color: white; border: none;
+            border-radius: 50%; width: 25px; height: 25px; cursor: pointer;
+        }
+
+        /* --- PATROCINADORES --- */
+        .patroc-list {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            padding: 20px;
+            background: #000;
+        }
+        .patroc-item { color: var(--texto-cinza); font-size: 13px; font-weight: bold; }
+
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <div class="logo-container">
+        <div class="logo-circle"><span>👫</span></div>
+        <h1 style="margin: 5px 0 0 0; letter-spacing: 2px;">AÇÃO CIDADANIA</h1>
+        <small style="color: var(--azul-vivo);">SOLIDARIEDADE E FUTURO</small>
+    </div>
+</div>
+
+<div class="nav-bar">
+    <button onclick="mudarTela('home')">INÍCIO</button>
+    <button onclick="mudarTela('projetos')">PROJETOS</button>
+    <button onclick="mudarTela('cursos')">CURSOS/OFICINAS</button>
+    <button onclick="mudarTela('galeria')">GALERIA</button>
+    <button onclick="mudarTela('doacoes')">DOAÇÕES</button>
+    <button onclick="mudarTela('contatos')">CONTATOS</button>
+    <button onclick="mudarTela('pix')">PIX</button>
+    <button onclick="mudarTela('admin')">ADMIN</button>
+</div>
+
+<div class="container">
+
+    <div id="home" class="tela ativa">
+        <div class="sidebar-info">
+            <strong>📍 Av. Ogum, 13° — Jd. Novo Horizonte — SP</strong><br>
+            Atuando desde 2002 | Funcionamento: 08:00 às 17:00
+        </div>
+        <h2>Nossa Missão</h2>
+        <p>A ONG Ação Cidadania desenvolve trabalho social, cultural e educacional. Atendemos mais de <strong>10 mil famílias</strong> com projetos socioeducativos.</p>
+        
+        <h3>Ações que Promovemos:</h3>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+            <div class="card">🎁 Festas Infantis</div>
+            <div class="card">🍱 Cestas Básicas / Marmitas</div>
+            <div class="card">📢 Palestras Sociais</div>
+            <div class="card">🧥 Campanha do Agasalho</div>
+        </div>
+
+        <h3 style="text-align: center;">Patrocinadores</h3>
+        <div class="patroc-list">
+            <span class="patroc-item">Neno SP Produções</span>
+            <span class="patroc-item">R Alves Engenharia</span>
+            <span class="patroc-item">Supermercado Fantástico</span>
+            <span class="patroc-item">Coletivo Torcida Corinthians</span>
+            <span class="patroc-item">JNH Super Gás</span>
+            <span class="patroc-item">Ritz Empresa Premium</span>
+            <span class="patroc-item">Pod no Boteco</span>
+            <span class="patroc-item">Império Smartphone</span>
+            <span class="patroc-item">Padaria JNH</span>
+            <span class="patroc-item">Loja R$ 1 JNH</span>
+        </div>
+    </div>
+
+    <div id="projetos" class="tela">
+        <h2>Cadastro em Projetos</h2>
+        <div class="card">
+            <form onsubmit="registrar(event, 'familias')">
+                <label>Selecione o Projeto:</label>
+                <select id="p_lista" required onchange="atualizarHoras()">
+                    <option value="">-- Escolha um Projeto --</option>
+                    <option value="Educação Ambiental">Educação Ambiental (9:00 - 11:00)</option>
+                    <option value="Teatro Comunitário">Teatro Comunitário (9:00 - 11:00)</option>
+                    <option value="Reforço Estudantil">Reforço Estudantil (8:00 - 10:00)</option>
+                    <option value="Cinema Comunitário">Cinema Comunitário</option>
+                    <option value="Escolinha Futebol/Vôlei">Futebol/Vôlei (8:00-10:00 / 14:00-16:00)</option>
+                    <option value="Balé">Balé (9:00 - 11:00)</option>
+                    <option value="Sikaf">Sikaf (Ter/Sex 7:00 - 8:00)</option>
+                    <option value="Alfabetização">Alfabetização (Seg a Sex 19h - 22h)</option>
+                    <option value="Capoeira">Capoeira (Segunda 19h - 21h)</option>
+                    <option value="Encontro de MC">Encontro de MC</option>
+                    <option value="Violão">Aula de Violão (Ter/Qui/Sab)</option>
+                    <option value="Teclado">Aula de Teclado</option>
+                </select>
+
+                <label>Horário e Dia Preferencial:</label>
+                <select id="p_hora" required><option>Selecione o projeto acima</option></select>
+
+                <label>Nome do Responsável (Adulto):</label>
+                <input type="text" id="p_nome" required>
+
+                <label>CPF do Responsável:</label>
+                <input type="text" id="p_cpf" placeholder="000.000.000-00" required>
+
+                <div style="display: flex; gap: 10px;">
+                    <div style="flex: 2;"><label>Rua:</label><input type="text" id="p_rua" required></div>
+                    <div style="flex: 1;"><label>Nº:</label><input type="text" id="p_num" required></div>
+                </div>
+                <div style="display: flex; gap: 10px;">
+                    <div style="flex: 1;"><label>Bairro:</label><input type="text" id="p_bairro" required></div>
+                    <div style="flex: 1;"><label>CEP:</label><input type="text" id="p_cep" required></div>
+                </div>
+
+                <label>Número de Crianças:</label>
+                <input type="number" id="p_qtd" required>
+
+                <label>Nome e RG das Crianças:</label>
+                <textarea id="p_criancas" placeholder="Nome - RG - Idade"></textarea>
+
+                <label>E-mail (Opcional):</label>
+                <input type="email" id="p_email">
+
+                <label>Restrição Médica / Medicação / Deficiência:</label>
+                <textarea id="p_saude" placeholder="Descreva se houver..."></textarea>
+
+                <button type="submit" class="btn-enviar">CADASTRAR FAMÍLIA</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="cursos" class="tela">
+        <h2>Cadastro em Cursos e Oficinas</h2>
+        <div class="card">
+            <form onsubmit="registrar(event, 'cursos')">
+                <label>Selecione o Curso:</label>
+                <select id="c_lista" required>
+                    <option value="Cuidadora">Curso de Cuidadora</option>
+                    <option value="Controle Acesso">Curso de Controle de Acesso</option>
+                    <option value="Alvenaria">Alvenaria, Hidráulica e Elétrica</option>
+                    <option value="Inclusão Digital">Tecnologia/Inclusão Digital</option>
+                    <option value="Artesanato">Oficina de Artesanato</option>
+                    <option value="Habilidades">Oficina de Habilidades de Vida</option>
+                </select>
+
+                <label>Nome Completo:</label>
+                <input type="text" id="c_nome" required>
+                <label>CPF:</label>
+                <input type="text" id="c_cpf" required>
+                <label>Idade:</label>
+                <input type="number" id="c_idade" required>
+                <label>Endereço:</label>
+                <input type="text" id="c_rua" placeholder="Rua e Número" required>
+                <input type="text" id="c_cep" placeholder="CEP" required>
+                <label>E-mail:</label>
+                <input type="email" id="c_email">
+
+                <button type="submit" class="btn-enviar">CADASTRAR NO CURSO</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="galeria" class="tela">
+        <h2>Galeria da ONG</h2>
+        <div class="card">
+            <label>Adicionar Foto (JPEG) ou Vídeo (MP4):</label>
+            <input type="file" id="fileInput" accept="image/jpeg, video/mp4" onchange="uploadFile()">
+        </div>
+        <div class="galeria-grid" id="galeriaBox"></div>
+    </div>
+
+    <div id="doacoes" class="tela">
+        <h2>Quero Contribuir</h2>
+        <div class="card">
+            <form onsubmit="alert('Obrigado! Entraremos em contato para combinar a coleta.'); mudarTela('home'); return false;">
+                <label>Tipo de Doação:</label>
+                <select required>
+                    <option value="Alimento">Alimentos</option>
+                    <option value="Agasalho">Agasalhos / Roupas</option>
+                    <option value="Financeira">Financeira</option>
+                </select>
+                <label>Nome Completo:</label>
+                <input type="text" required>
+                <label>Telefone / WhatsApp:</label>
+                <input type="text" required>
+                <label>Descreva sua doação:</label>
+                <textarea placeholder="O que deseja doar?"></textarea>
+                <button type="submit" class="btn-enviar">ENVIAR DOAÇÃO</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="contatos" class="tela">
+        <h2>Contatos e Informações</h2>
+        <div class="card">
+            <p><strong>📍 Endereço:</strong> Av. Ogum, 13° — Jardim Novo Horizonte — SP</p>
+            <p><strong>🕒 Funcionamento:</strong> 08:00 às 17:00</p>
+            <p><strong>🕒 Atendimento ao Público:</strong> 09:00 às 11:00</p>
+            <hr>
+            <p>📞 11 5152-4626 | 🟢 WhatsApp 11 92668-1078</p>
+            <p>📧 ongacaocidadania2@gmail.com</p>
+            <div style="display: flex; gap: 10px; margin-top: 15px;">
+                <button onclick="window.open('https://instagram.com/ONG.acaocidadania')" class="btn-enviar" style="background:#e1306c">Instagram</button>
+                <button onclick="window.open('https://facebook.com/OngCidadania')" class="btn-enviar" style="background:#3b5998">Facebook</button>
+            </div>
+        </div>
+
+        <h3>Dúvidas / Sugestões</h3>
+        <div class="card">
+            <label>Tipo de Mensagem:</label>
+            <select id="sac_tipo">
+                <option>Pergunta Rápida</option>
+                <option>Reclame Aqui</option>
+                <option>Sugestão</option>
+            </select>
+            <textarea placeholder="Escreva aqui..."></textarea>
+            <button class="btn-enviar" style="margin-top: 10px;" onclick="alert('Enviado com sucesso!')">ENVIAR</button>
+        </div>
+    </div>
+
+    <div id="pix" class="tela">
+        <div class="card" style="text-align: center;">
+            <h2>Doação Financeira via PIX</h2>
+            <div style="background: white; padding: 20px; display: inline-block; border-radius: 10px;">
+                <div style="width: 200px; height: 200px; background: #eee; border: 2px dashed #000; display: flex; align-items: center; justify-content: center; color: #000;">
+                    [QR CODE AQUI]
+                </div>
+            </div>
+            <p style="font-size: 20px; color: var(--azul-vivo); margin-top: 20px;">
+                <strong>PIX: 64.600.685.0001/90</strong>
+            </p>
+            <button class="btn-enviar" onclick="navigator.clipboard.writeText('64.600.685.0001/90'); alert('Chave copiada!')">COPIAR CHAVE</button>
+        </div>
+    </div>
+
+    <div id="admin" class="tela">
+        <h2>Acesso Restrito</h2>
+        <div class="card" id="login-box">
+            <input type="password" id="admin_pass" placeholder="Senha do Administrador">
+            <button class="btn-enviar" style="margin-top: 10px;" onclick="logarAdmin()">ENTRAR</button>
+        </div>
+        <div id="admin-panel" style="display: none;">
+            <h3>Relatório de Cadastros</h3>
+            <p>Famílias Atendidas: <strong id="total-fam">10.000</strong></p>
+            <div id="lista-cadastros" style="max-height: 300px; overflow-y: scroll; background: #000; padding: 10px;"></div>
+            <button class="btn-enviar" style="background: #333; margin-top: 20px;" onclick="mudarTela('home'); document.getElementById('admin-panel').style.display='none'; document.getElementById('login-box').style.display='block';">SAIR</button>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    let cadastrosRealizados = [];
+
+    function mudarTela(id) {
+        document.querySelectorAll('.tela').forEach(t => t.classList.remove('ativa'));
+        document.getElementById(id).classList.add('ativa');
+        window.scrollTo(0,0);
+    }
+
+    function atualizarHoras() {
+        const projeto = document.getElementById('p_lista').value;
+        const horaSelect = document.getElementById('p_hora');
+        horaSelect.innerHTML = "";
+        
+        const horarios = {
+            "Educação Ambiental": ["09:00 às 11:00"],
+            "Teatro Comunitário": ["09:00 às 11:00"],
+            "Reforço Estudantil": ["08:00 às 10:00"],
+            "Escolinha Futebol/Vôlei": ["08:00 às 10:00", "14:00 às 16:00"],
+            "Balé": ["09:00 às 11:00"],
+            "Sikaf": ["Terça 07:00 às 08:00", "Sexta 07:00 às 08:00"],
+            "Alfabetização": ["Seg a Sex 19:00 às 22:00"],
+            "Capoeira": ["Segunda 19:00 às 21:00"],
+            "Violão": ["Terça 10:00 - 11:00", "Terça 11:00 - 12:00", "Quinta 16:00 - 18:00", "Sábado 16:00 - 18:00"],
+            "Teclado": ["A definir"]
+        };
+
+        if(horarios[projeto]) {
+            horarios[projeto].forEach(h => {
+                let opt = document.createElement('option');
+                opt.value = h; opt.text = h;
+                horaSelect.add(opt);
+            });
+        }
+    }
+
+    function registrar(e, tipo) {
+        e.preventDefault();
+        const info = tipo === 'familias' ? document.getElementById('p_nome').value : document.getElementById('c_nome').value;
+        cadastrosRealizados.push(`[${tipo.toUpperCase()}] ${info}`);
+        alert("Cadastro realizado com sucesso!");
+        e.target.reset();
+        mudarTela('home');
+    }
+
+    function uploadFile() {
+        const file = document.getElementById('fileInput').files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            const box = document.getElementById('galeriaBox');
+            const div = document.createElement('div');
+            div.className = 'media-item';
+            const isVideo = file.type.includes('video');
+            div.innerHTML = isVideo ? `<video src="${e.target.result}" controls></video>` : `<img src="${e.target.result}">`;
+            div.innerHTML += `<button class="delete-btn" onclick="apagarMidia(this)">X</button>`;
+            box.appendChild(div);
+        };
+        reader.readAsDataURL(file);
+    }
+
+    function apagarMidia(btn) {
+        const senha = prompt("Senha do Administrador para apagar:");
+        if(senha === "6968") btn.parentElement.remove();
+        else alert("Senha incorreta!");
+    }
+
+    function logarAdmin() {
+        if(document.getElementById('admin_pass').value === "6968") {
+            document.getElementById('login-box').style.display = 'none';
+            document.getElementById('admin-panel').style.display = 'block';
+            document.getElementById('total-fam').innerText = 10000 + cadastrosRealizados.length;
+            document.getElementById('lista-cadastros').innerHTML = cadastrosRealizados.map(c => `<p>${c}</p>`).join('');
+        } else {
+            alert("Acesso Negado!");
+        }
+    }
+</script>
+
+</body>
+</html>
